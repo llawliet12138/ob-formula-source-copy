@@ -1,0 +1,9 @@
+{
+  "id": "formula-source-copy",
+  "name": "Formula Source Copy",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.0",
+  "description": "Select rendered math in Reading view and copy formulas as their original LaTeX source.",
+  "author": "llawliet12138",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,31 @@
+{
+  "name": "formula-source-copy",
+  "version": "0.1.0",
+  "description": "Select and copy rendered Obsidian math formulas as their original LaTeX source.",
+  "main": "main.js",
+  "scripts": {
+    "build": "node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "latex",
+    "mathjax",
+    "formula"
+  ],
+  "author": "llawliet12138",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "@vitest/coverage-v8": "^4.1.9",
+    "builtin-modules": "^5.0.0",
+    "esbuild": "^0.28.1",
+    "jsdom": "^29.1.1",
+    "obsidian": "^1.13.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

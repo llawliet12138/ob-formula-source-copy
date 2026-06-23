@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+.claude/
+
+main.js.map
+
+.DS_Store

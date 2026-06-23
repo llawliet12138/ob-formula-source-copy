@@ -1,0 +1,19 @@
+/*
+ * Reading-view math is rendered as SVG/CHTML, so the native selection highlight
+ * does not paint over formula glyphs. When a selection intersects a formula we
+ * add `formula-source-copy-selected` to it and tint the rendered container with
+ * the editor's selection colour, matching the surrounding selected text.
+ *
+ * The tint is applied to the inner mjx-container (which tightly wraps inline
+ * glyphs and covers the centered box of block formulas). A fallback tints the
+ * element itself when no mjx-container is present.
+ */
+.formula-source-copy-selected mjx-container {
+  background-color: var(--text-selection, rgba(115, 173, 233, 0.35));
+  border-radius: 3px;
+}
+
+.formula-source-copy-selected:not(:has(mjx-container)) {
+  background-color: var(--text-selection, rgba(115, 173, 233, 0.35));
+  border-radius: 3px;
+}
