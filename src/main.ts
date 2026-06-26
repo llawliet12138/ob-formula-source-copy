@@ -13,6 +13,7 @@ import {
 } from "./formula-dom";
 import { decorateFormulaBlockFromSection } from "./formula-block-mapper";
 import { mapFormulaSourcesByIndex } from "./formula-index-mapper";
+import { installMarkdownRenderHook } from "./markdown-render-hook";
 import {
   mapFormulaSourcesBySections,
   type PreviewSection
@@ -42,6 +43,10 @@ export default class FormulaSourceCopyPlugin extends Plugin {
     this.registerMarkdownPostProcessor((element, context) => {
       this.processMarkdown(element, context);
     }, 1000);
+
+    // Covers render targets without a backing file or preview sections, such as
+    // the Copilot chat sidebar, embeds, and hover popovers.
+    this.register(installMarkdownRenderHook());
 
     this.registerDomEvent(document, "copy", (event) => {
       this.handleCopy(event);
